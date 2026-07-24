@@ -1,0 +1,10 @@
+---
+const { kind = 'IMG / PH', label = '', dim = '' } = Astro.props;
+---
+<div class="ph ph-corners">
+  <div class="ph-label">
+    <span class="k">{kind}</span>
+    {label && <span class="v">{label}</span>}
+    {dim && <span class="dim" set:html={dim} />}
+  </div>
+</div>

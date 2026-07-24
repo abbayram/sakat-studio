@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="THE FORM — SAKAT"
+  description="Commission application. This is not transactional. This is selective."
+  page="apply"
+  routeLabel="/apply"
+>
+<div class="page">
+  <header class="page-header">
+    <h2 class="page-title">THE FORM</h2>
+    <div class="page-subtitle">
+      Your answers tell us who you are.<br>
+      We will decide if we want to work with you.<br>
+      This is not transactional.
+    </div>
+  </header>
+
+  <div class="form-intro">
+    <p>
+      There is no progress bar. There is no timeline. The end of this
+      form is not visible from the beginning. Answer in full sentences.
+      Answer in fragments. Answer in a language we don't speak. Just
+      do not answer lazily — that will be the thing we notice first.
+    </p>
+    <div class="line"></div>
+  </div>
+
+  <form
+    id="applyForm"
+    name="sakat-application"
+    method="POST"
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+    novalidate
+  >
+    <input type="hidden" name="form-name" value="sakat-application" />
+    <p style="display:none;"><label>Leave empty: <input name="bot-field" /></label></p>
+
+    <div class="form-section-label">SECTION A — PRACTICAL</div>
+
+    <div class="form-q">
+      <label>What is your name?</label>
+      <span class="hint">01 / REQUIRED</span>
+      <input type="text" name="name" autocomplete="off" spellcheck="false" />
+    </div>
+
+    <div class="form-q">
+      <label>Where are you located?</label>
+      <span class="hint">02 / CITY · COUNTRY</span>
+      <input type="text" name="location" autocomplete="off" spellcheck="false" />
+    </div>
+
+    <div class="form-q">
+      <label>What are you applying for?</label>
+      <span class="hint">03 / SELECT ONE</span>
+      <div class="form-choices" data-group="intent">
+        <label class="form-choice"><input type="radio" name="intent" value="tattoo"><span>TATTOO COMMISSION</span></label>
+        <label class="form-choice"><input type="radio" name="intent" value="drop"><span>NEXT DROP WAITLIST</span></label>
+        <label class="form-choice"><input type="radio" name="intent" value="music"><span>MUSIC COLLABORATION</span></label>
+      </div>
+    </div>
+
+    <div class="form-q">
+      <label>If tattoo: describe the placement on your body.</label>
+      <span class="hint">04 / LOCATION AND SIZE</span>
+      <textarea name="placement"></textarea>
+    </div>
+
+    <div class="form-q">
+      <label>What is your budget for this work?</label>
+      <span class="hint">05 / WRITE A NUMBER OR A RANGE</span>
+      <input type="text" name="budget" autocomplete="off" spellcheck="false" />
+    </div>
+
+    <div class="form-q">
+      <label>How many hours of your life is this budget worth to you?</label>
+      <span class="hint">06 / THE PIVOT</span>
+      <textarea name="hours_worth"></textarea>
+    </div>
+
+    <div class="form-section-label">SECTION B — PHILOSOPHICAL / RITUAL</div>
+
+    <div class="form-q">
+      <label>What is something you carry that has no name?</label>
+      <span class="hint">07</span>
+      <textarea name="unnamed"></textarea>
+    </div>
+
+    <div class="form-q">
+      <label>Describe a moment where you felt genuinely disturbed — not scared, disturbed.</label>
+      <span class="hint">08 / THERE IS A DIFFERENCE</span>
+      <textarea name="disturbance"></textarea>
+    </div>
+
+    <div class="form-q">
+      <label>What do you want permanently marked on your body, and why is it this and not something else?</label>
+      <span class="hint">09</span>
+      <textarea name="permanence"></textarea>
+    </div>
+
+    <div class="form-q">
+      <label>If this work is never finished, will it have been worth starting?</label>
+      <span class="hint">10</span>
+      <textarea name="incomplete"></textarea>
+    </div>
+
+    <div class="form-q">
+      <label>How did you find Sakat?</label>
+      <span class="hint">11</span>
+      <input type="text" name="referral" autocomplete="off" spellcheck="false" />
+    </div>
+
+    <div class="form-q">
+      <label>Is there anything you will not tell us?</label>
+      <span class="hint">12 / OPTIONAL. INTENTIONALLY PARADOXICAL.</span>
+      <textarea name="withheld"></textarea>
+    </div>
+
+    <button type="submit" class="form-submit">SEND THIS IN</button>
+    <div class="form-received" id="formReceived">Received.</div>
+  </form>
+
+  <footer class="page-footer">
+    <div>THE FORM · MANUAL REVIEW ONLY</div>
+    <div>NO AUTO-RESPONSE</div>
+  </footer>
+</div>
+</Base>

@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { getDrop, urlFor } from '../lib/sanity.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const drop = await getDrop();
+const state = drop?.state || 'pre';   // 'pre' | 'teaser' | 'live' | 'sold'
+const message = drop?.message || 'Something is being made.';
+const date = drop?.releaseDateFormatted || '';
+---
+<Base
+  title="DROP — SAKAT"
+  description="Next release. Date written in full. No ticking clock."
+  page="drop"
+  routeLabel="/drop"
+>
+<div class="page">
+  <header class="page-header">
+    <h2 class="page-title">DROP</h2>
+    <div class="page-subtitle">
+      { state === 'pre'    && 'Next release — in preparation.' }
+      { state === 'teaser' && 'Next release — teaser state.' }
+      { state === 'live'   && 'Available now.' }
+      { state === 'sold'   && 'Released and acquired.' }
+      <br>
+      { state === 'pre' ? 'No date shown.' : 'Date written in full.' }<br>
+      No ticking clock.
+    </div>
+  </header>
+
+  <div class="drop-wrap">
+
+    {/* --- STATE: PRE-ANNOUNCEMENT --- */}
+    {state === 'pre' && (
+      <>
+        <div class="drop-centerpiece">
+          <p class="drop-message">{message}</p>
+        </div>
+        <div class="drop-teaser">
+          <img
+            src={`${base}/cap-003.jpg`}
+            alt="DISTRESSED ARCHIVE OBJECT 003"
+            style="width:100%; aspect-ratio:3/4; object-fit:cover; display:block; border:1px solid var(--border);"
+          />
+          <div class="drop-teaser-meta">
+            <span class="row"><span class="k">OBJECT</span> DISTRESSED ARCHIVE 003</span>
+            <span class="row"><span class="k">MATERIAL</span> WITHHELD</span>
+            <span class="row"><span class="k">ALLOCATION</span> BY APPLICATION — <a href={`${base}/apply`}>JOIN WAITLIST</a></span>
+          </div>
+        </div>
+      </>
+    )}
+
+    {/* --- STATE: TEASER --- */}
+    {state === 'teaser' && (
+      <>
+        <div class="drop-centerpiece">
+          <p class="drop-message">{message}</p>
+          {date && <div class="drop-date">{date}</div>}
+        </div>
+
+        <div class="drop-teaser">
+          {drop?.teaserImage ? (
+            <img
+              src={urlFor(drop.teaserImage).width(1200).quality(80).url()}
+              alt=""
+              style="width:100%; aspect-ratio:1/1; object-fit:cover; filter:blur(14px) contrast(1.4) brightness(0.6); display:block; border:1px solid var(--border);"
+            />
+          ) : (
+            <Placeholder kind="IMG / PLACEHOLDER" label="TEASER" dim="CROPPED · BLURRED · ABSTRACTED<br>1:1 SUGGESTED" />
+          )}
+          <div class="drop-teaser-meta">
+            <span class="row"><span class="k">OBJECT</span> {drop?.object || 'UNNAMED'}</span>
+            <span class="row"><span class="k">MATERIAL</span> {drop?.material || 'WITHHELD'}</span>
+            <span class="row"><span class="k">DIMENSIONS</span> {drop?.dimensions || 'TO BE CONFIRMED'}</span>
+            {date && <span class="row"><span class="k">RELEASE</span> {date}</span>}
+            <span class="row"><span class="k">ALLOCATION</span> BY APPLICATION — <a href={`${base}/apply`}>JOIN WAITLIST</a></span>
+          </div>
+        </div>
+      </>
+    )}
+
+    {/* --- STATE: LIVE --- */}
+    {state === 'live' && (
+      <>
+        <div class="drop-centerpiece">
+          <p class="drop-message">{message || 'Available now.'}</p>
+          {date && <div class="drop-date" style="color: var(--acid);">{date}</div>}
+        </div>
+
+        {drop?.finalImages?.length > 0 ? (
+          <div class="skin-gallery" style="margin-top: 40px;">
+            {drop.finalImages.map((img) => (
+              <div>
+                <img
+                  src={urlFor(img).width(1200).quality(85).url()}
+                  alt=""
+                  loading="lazy"
+                  style="width:100%; aspect-ratio:1/1; object-fit:cover; display:block; border:1px solid var(--border);"
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <Placeholder kind="IMG / PLACEHOLDER" label="FINAL WORK" dim="UPLOAD FINAL IMAGES IN SANITY STUDIO" />
+        )}
+
+        <div style="margin-top: 60px; text-align: center;">
+          <a href={`${base}/apply`} class="skin-cta">Acquire — by application<span class="arrow"></span></a>
+        </div>
+      </>
+    )}
+
+    {/* --- STATE: SOLD OUT --- */}
+    {state === 'sold' && (
+      <div class="drop-centerpiece">
+        <p class="drop-message">Released. Acquired. No longer available.</p>
+        {date && <div class="drop-date">{date}</div>}
+        <div style="margin-top: 80px;">
+          <a href={`${base}/archive`} class="skin-cta">→ To the Archive<span class="arrow"></span></a>
+        </div>
+      </div>
+    )}
+
+  </div>
+
+  <footer class="page-footer">
+    <div>DROP · STATE: {state.toUpperCase()}</div>
+    <div>WAIT IS THE POINT</div>
+  </footer>
+</div>
+</Base>

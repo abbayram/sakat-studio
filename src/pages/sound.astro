@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { getTracks, getSiteSettings, urlFor } from '../lib/sanity.js';
+
+const tracks = await getTracks();
+const settings = await getSiteSettings();
+const hasTracks = tracks && tracks.length > 0;
+
+const defaultTracks = [
+  { title: 'THE BROKEN THING THAT PERSISTS', duration: '06:42', year: 2024 },
+  { title: 'SALT / CONCRETE',                duration: '04:18', year: 2024 },
+  { title: 'A ROOM SOMEONE WAS IN',          duration: '08:11', year: 2024 },
+  { title: 'SAKATLIK',                       duration: '09:03', year: 2023 },
+  { title: 'UNDOCUMENTED IV',                duration: '05:27', year: 2023 },
+];
+
+const trackList = hasTracks ? tracks : defaultTracks;
+const links = settings?.soundLinks || [];
+---
+<Base
+  title="SOUND — SAKAT"
+  description="Recordings. Presented, not explained."
+  page="sound"
+  routeLabel="/sound"
+>
+<div class="page">
+  <header class="page-header">
+    <h2 class="page-title">SOUND</h2>
+    <div class="page-subtitle">
+      Presented, not explained.<br>
+      Connect or don't.
+    </div>
+  </header>
+
+  <div class="sound-layout">
+    {settings?.soundArt ? (
+      <img
+        src={urlFor(settings.soundArt).width(1000).quality(82).url()}
+        alt=""
+        class="sound-art"
+        style="aspect-ratio:1/1; max-width:520px; object-fit:cover; display:block; border:1px solid var(--border);"
+      />
+    ) : (
+      <div class="sound-art">
+        <Placeholder kind="IMG / PLACEHOLDER" label="SOUND BACKDROP" dim="ABSTRACT · 1:1<br>OR: EMBEDDED PLAYER" />
+      </div>
+    )}
+
+    <div>
+      <ul class="track-list">
+        {trackList.map((t, i) => (
+          <li>
+            <span class="track-num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="track-title">{t.title}</span>
+            <span class="track-dur">{t.duration}</span>
+            <span class="track-year">{t.year}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="sound-links">
+        {links.length > 0 ? (
+          links.map(l => <a href={l.url} target="_blank" rel="noopener">{l.label}</a>)
+        ) : (
+          <>
+            <a href="#" onclick="return false;">BANDCAMP</a>
+            <a href="#" onclick="return false;">SOUNDCLOUD</a>
+            <a href="#" onclick="return false;">SPOTIFY</a>
+          </>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <div>SOUND · RESIDENT</div>
+    <div>NO EXPLANATION OFFERED</div>
+  </footer>
+</div>
+</Base>

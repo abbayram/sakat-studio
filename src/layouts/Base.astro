@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+const { title, description, page, routeLabel } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;700;900&family=JetBrains+Mono:wght@300;400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body data-page={page}>
+
+  <div class="cursor" id="cursor"></div>
+
+  <button class="corner-mark" id="cornerMark" aria-label="Open navigation">SAKAT</button>
+  <div class="route-indicator" id="routeIndicator">{routeLabel || '/'}</div>
+
+  <nav class="nav-overlay" id="navOverlay">
+    <button class="nav-close" id="navClose">[ CLOSE ]</button>
+    <ul class="nav-list">
+      <li><a href={`${base}/archive`} data-route="archive">ARCHIVE</a></li>
+      <li><a href={`${base}/tattoo`}  data-route="tattoo">SKIN</a></li>
+      <li><a href={`${base}/apply`}   data-route="apply">APPLY</a></li>
+      <li><a href={`${base}/drop`}    data-route="drop">DROP</a></li>
+      <li><a href={`${base}/sound`}   data-route="sound">SOUND</a></li>
+    </ul>
+    <div class="nav-footnote">
+      SAKAT — / ˈsaː.kat / — INJURIES. DAMAGE.<br>
+      THE BROKEN THING THAT PERSISTS.
+    </div>
+  </nav>
+
+  <main>
+    <slot />
+  </main>
+
+  <script src={`${base}/script.js`} is:inline></script>
+</body>
+</html>

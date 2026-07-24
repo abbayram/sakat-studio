@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+
+# env
+.env
+.env.production
+.env.local
+env
+
+# sanity
+sanity/dist/
+sanity/.sanity/
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# editor
+.vscode/
+.idea/
+*.swp
+
+# Claude Code
+.claude/

@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { getTattoos, getSiteSettings, urlFor } from '../lib/sanity.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const tattoos = await getTattoos();
+const settings = await getSiteSettings();
+const hasTattoos = tattoos && tattoos.length > 0;
+
+const defaultStatement =
+  'The work lives on the body the way a rumour lives in a small town. It does not announce itself. It persists. Heavy black, broken line, the image that arrives when you stop negotiating with it.';
+const defaultAvailable = ['Cover work.', 'Blackout.', 'Custom imagery on consultation.', 'Medium-to-large scale only.'];
+const defaultNotAvailable = ['Small flash pieces walk-in.', 'Portraits of living people.', "Direct copies of other artists' work.", 'Anything that requires convincing.'];
+
+const statement = settings?.tattooStatement || defaultStatement;
+const available = settings?.tattooAvailable?.length ? settings.tattooAvailable : defaultAvailable;
+const notAvailable = settings?.tattooNotAvailable?.length ? settings.tattooNotAvailable : defaultNotAvailable;
+---
+<Base
+  title="SKIN — SAKAT"
+  description="Tattoo commissions. Currently open. Selection is not guaranteed."
+  page="tattoo"
+  routeLabel="/tattoo"
+>
+<div class="page">
+  <header class="page-header">
+    <h2 class="page-title">SKIN</h2>
+    <div class="page-subtitle">
+      Tattoo commissions —<br>
+      currently open.<br>
+      Selection is not guaranteed.
+    </div>
+  </header>
+
+  <div class="skin-layout">
+    <div class="skin-text-col">
+      <p class="skin-statement">{statement}</p>
+
+      <div class="skin-block">
+        <h4>Currently Available</h4>
+        <ul>
+          {available.map(item => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="skin-block">
+        <h4>Not Available</h4>
+        <ul>
+          {notAvailable.map(item => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <a href={`${base}/apply`} class="skin-cta">
+        If you understand the work, apply.
+        <span class="arrow"></span>
+      </a>
+    </div>
+
+    <div class="skin-gallery">
+      {hasTattoos ? (
+        tattoos.map((t) => (
+          <div>
+            {t.image ? (
+              <img
+                src={urlFor(t.image).width(900).quality(82).url()}
+                alt={t.title || ''}
+                loading="lazy"
+                style={`width:100%; aspect-ratio:${t.aspectRatio || '3/4'}; object-fit:cover; display:block; border:1px solid var(--border);`}
+              />
+            ) : (
+              <Placeholder kind="IMG / PH" label={t.title || 'TATTOO'} />
+            )}
+            <div class="item-meta">SELECTED WORK{t.year ? ' · ' + t.year : ''}</div>
+          </div>
+        ))
+      ) : (
+        <>
+          <div><Placeholder kind="IMG / PH" label="TATTOO — 01" dim="3:4 — HEALED, HIGH CONTRAST" /><div class="item-meta">SELECTED WORK · 2024</div></div>
+          <div><Placeholder kind="IMG / PH" label="TATTOO — 02" dim="4:5" /><div class="item-meta">SELECTED WORK · 2024</div></div>
+          <div><Placeholder kind="IMG / PH" label="TATTOO — 03" dim="4:5" /><div class="item-meta">SELECTED WORK · 2024</div></div>
+          <div><Placeholder kind="IMG / PH" label="TATTOO — 04" dim="1:1" /><div class="item-meta">SELECTED WORK · 2023</div></div>
+          <div><Placeholder kind="IMG / PH" label="TATTOO — 05" dim="3:4" /><div class="item-meta">SELECTED WORK · 2023</div></div>
+          <div><Placeholder kind="IMG / PH" label="TATTOO — 06" dim="3:4" /><div class="item-meta">SELECTED WORK · 2024</div></div>
+        </>
+      )}
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <div>SKIN · OPEN · BY APPLICATION</div>
+    <div>SAKAT</div>
+  </footer>
+</div>
+</Base>
